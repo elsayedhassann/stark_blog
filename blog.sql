@@ -1,9 +1,10 @@
+-- Blog schema (structure only - no data).
+-- Create an admin by registering, then: UPDATE users SET role='admin' WHERE email='you@example.com';
 -- phpMyAdmin SQL Dump
 -- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Jun 26, 2025 at 02:13 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -36,16 +37,6 @@ CREATE TABLE `comments` (
   `user_id` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Dumping data for table `comments`
---
-
-INSERT INTO `comments` (`id`, `comment`, `created_at`, `updated_at`, `post_id`, `user_id`) VALUES
-(29, 'طبعاااااااا', '2025-05-08 16:28:08', '2025-05-08 16:28:08', 9, 11),
-(30, 'ايوا اروح قلبي', '2025-05-08 16:28:24', '2025-05-08 16:28:24', 9, 10),
-(31, 'the best', '2025-05-08 16:30:13', '2025-05-08 16:30:13', 10, 10),
-(32, 'كدا كدا', '2025-05-08 16:30:37', '2025-05-08 16:30:37', 10, 11);
-
 -- --------------------------------------------------------
 
 --
@@ -62,14 +53,6 @@ CREATE TABLE `posts` (
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Dumping data for table `posts`
---
-
-INSERT INTO `posts` (`id`, `title`, `content`, `pimage`, `user_id`, `created_at`, `updated_at`) VALUES
-(9, 'CR7', 'الاعظم', '../../images/posts/wallpaperflare.com_wallpaper(8).jpg', 11, '2025-05-08 16:27:57', '2025-05-08 16:27:57'),
-(10, 'Starks', 'احسن عيله', '../../images/posts/icon.png', 10, '2025-05-08 16:30:05', '2025-05-08 16:30:05');
-
 -- --------------------------------------------------------
 
 --
@@ -79,7 +62,7 @@ INSERT INTO `posts` (`id`, `title`, `content`, `pimage`, `user_id`, `created_at`
 CREATE TABLE `users` (
   `id` int(11) NOT NULL,
   `name` varchar(255) NOT NULL,
-  `password` varchar(255) NOT NULL,
+  `password` varchar(255) NOT NULL COMMENT 'password_hash() output',
   `email` varchar(45) NOT NULL,
   `phone` varchar(15) DEFAULT NULL,
   `role` enum('subscriber','admin') DEFAULT 'subscriber',
@@ -87,15 +70,6 @@ CREATE TABLE `users` (
   `updated_at` timestamp NOT NULL DEFAULT current_timestamp(),
   `image` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dumping data for table `users`
---
-
-INSERT INTO `users` (`id`, `name`, `password`, `email`, `phone`, `role`, `created_at`, `updated_at`, `image`) VALUES
-(9, 'admin', 'b9f2f0193d88b348f336b2af103e2e2e', 'admin@genz.com', '01220875366', 'admin', '2025-05-07 17:52:56', '2025-05-07 17:52:56', NULL),
-(10, 'Elsayed', 'b9f2f0193d88b348f336b2af103e2e2e', 'elsayed@genz.com', '01220875363', 'subscriber', '2025-05-07 18:08:46', '2025-05-07 18:08:46', '../../images/users/icon.png'),
-(11, 'hassan', '81dc9bdb52d04dc20036dbd8313ed055', 'hassan@genz.com', '012012012', 'subscriber', '2025-05-08 16:04:18', '2025-05-08 16:04:18', '../../images/users/airplane.png');
 
 --
 -- Indexes for dumped tables
