@@ -2,8 +2,10 @@
 session_start();
 require_once("../../classes.php");
 
-if (empty($user = unserialize($_SESSION["user"]))) {
+$user = isset($_SESSION["user"]) ? unserialize($_SESSION["user"], ['allowed_classes' => ['Admin', 'Subscriber']]) : null;
+if (empty($user)) {
   header("location:../../index.php?msg=noAuth");
+  exit;
 }
 ?>
 <!doctype html>

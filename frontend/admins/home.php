@@ -2,8 +2,10 @@
 session_start();
 require_once("../../classes.php");
 
-if (empty($user = unserialize($_SESSION["user"]))) {
+$user = isset($_SESSION["user"]) ? unserialize($_SESSION["user"], ['allowed_classes' => ['Admin', 'Subscriber']]) : null;
+if (!($user instanceof Admin)) {
   header("location:../../index.php?msg=noAuth");
+  exit;
 }
 $all_users= $user->get_all_users();
 ?>
@@ -322,11 +324,11 @@ if (isset($_GET['msg']) && $_GET['msg'] == 'done') {
             foreach ($all_users as $user) {?>
             
             <tr>
-              <td><?=$user["id"]?></td>
-              <td><?=$user["name"]?></td>
-              <td><?=$user["email"]?></td>
-              <td><?=$user["role"]?></td>
-              <td><?=$user["phone"]?></td>
+              <td><?= (int) $user["id"] ?></td>
+              <td><?= e($user["name"]) ?></td>
+              <td><?= e($user["email"]) ?></td>
+              <td><?= e($user["role"]) ?></td>
+              <td><?= e($user["phone"]) ?></td>
               <td>
                 <buttontype="button" class="btn btn-danger"> 
               <!-- اعمل عمود في الداتا بيز سميه بان وخلي قيمتو ترو ولو قيمتو فولس ارجعو على صفحة اللوجين واقولو اي حاجه في اليرت-->
@@ -334,7 +336,7 @@ if (isset($_GET['msg']) && $_GET['msg'] == 'done') {
               </td>
               <td>
                 <form action="delete_account.php" method="post">
-                  <input type="hidden" name="user_id" value="<?=$user["id"]?>">
+                  <input type="hidden" name="user_id" value="<?= (int) $user["id"] ?>">
                   <button type="submit" class="btn btn-danger">Delete Account</button>
                 </form>
 

@@ -1,16 +1,23 @@
 <?php
 session_start();
 require_once('../../classes.php');
-if (empty($user = unserialize($_SESSION["user"]))) {
-  header("location:../../index.php?msg=noAuth");
-}if (!empty($_FILES["image"]["name"])) {
-    $imageName="../../images/users/".$_FILES["image"]["name"];
-    move_uploaded_file($_FILES["image"]["tmp_name"],$imageName);
-    $user->update_profile_pic($imageName,$user->id);
-    $user->image=$imageName;
-    $_SESSION["user"]=serialize($user);
+
+$user = isset($_SESSION["user"]) ? unserialize($_SESSION["user"], ['allowed_classes' => ['Admin', 'Subscriber']]) : null;
+if (empty($user)) {
+    header("location:../../index.php?msg=noAuth");
+    exit;
+}
+
+$imageName = !empty($_FILES["image"]["name"])
+    ? save_uploaded_image($_FILES["image"], "../../images/users")
+    : null;
+
+if ($imageName !== null) {
+    $user->update_profile_pic($imageName, $user->id);
+    $user->image = $imageName;
+    $_SESSION["user"] = serialize($user);
     header("location:profile.php?msg=sucupdate");
-}else {
+} else {
     header("location:profile.php?msg=empty");
 }
-?>
+exit;
